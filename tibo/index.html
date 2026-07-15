@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tibo Shoes</title>
+   
+    <meta property="og:title" content="Tibo Shoes" />
+    
+    <meta property="og:type" content="website" />
+   
+
+   
+    
+
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ty64jtcga7");
+    </script>
+    <script>
+      // Crée le cookie _fbc à partir de fbclid (si présent) pour améliorer la qualité de correspondance
+      (function () {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fbclid = params.get('fbclid');
+          const hasFbc = document.cookie.includes('_fbc=');
+          if (fbclid && !hasFbc) {
+            const fbcValue = 'fb.1.' + Math.floor(Date.now() / 1000) + '.' + fbclid;
+            document.cookie = '_fbc=' + fbcValue + '; path=/; max-age=63072000; Secure; SameSite=Lax';
+            console.log('[Meta] _fbc cookie créé', { fbc: fbcValue });
+          }
+        } catch (e) {
+          console.warn('[Meta] _fbc cookie non défini', e);
+        }
+      })();
+
+      // Shared event_id pour dédup Pixel + CAPI au premier chargement
+      window.__PAGEVIEW_EVENT_ID__ =
+        (window.crypto && 'randomUUID' in window.crypto)
+          ? window.crypto.randomUUID()
+          : String(Date.now()) + '-' + Math.random();
+
+      (function () {
+        // 1) Bloquer double injection de fbevents.js
+        if (!window.__FB_EVENTS_SCRIPT_ADDED__) {
+          window.__FB_EVENTS_SCRIPT_ADDED__ = true;
+          var already = document.querySelector('script[src*="connect.facebook.net"][src*="fbevents.js"]');
+          if (!window.fbq && !already) {
+            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+            n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+            document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          } else {
+            console.log('[Meta] fbevents.js déjà présent, on ne réinjecte pas.');
+          }
+        }
+
+        // 2) Nettoyage des doublons éventuels (scripts ajoutés par des tiers)
+        try {
+          var nodes = document.querySelectorAll('script[src*="connect.facebook.net"][src*="fbevents.js"]');
+          if (nodes.length > 1) {
+            for (var i = 1; i < nodes.length; i++) {
+              nodes[i].parentNode.removeChild(nodes[i]);
+            }
+            console.log('[Meta] fbevents.js doublons supprimés', { removed: nodes.length - 1 });
+          }
+        } catch(e){}
+
+        // 3) Init + PageView garantis une seule fois
+        if (!window.__FB_PIXEL_INIT_DONE__) {
+          fbq('init', '1564165198089440');
+          window.__FB_PIXEL_INIT_DONE__ = true;
+        }
+        if (!window.__FB_PAGEVIEW_SENT__) {
+          fbq('track', 'PageView', {}, { eventID: window.__PAGEVIEW_EVENT_ID__ });
+          window.__FB_PAGEVIEW_SENT__ = true;
+        }
+
+        // 4) Anti-doublon SÛR: hook sur fbq.callMethod et fbq.push (ne PAS remplacer window.fbq)
+        var seen = {};
+        var WINDOW_MS = 2000;
+        function shouldDrop(args) {
+          try {
+            var action = args[0];
+            if (action !== 'track') return false;
+            var ev = args[1];
+            if (ev !== 'Purchase' && ev !== 'Lead') return false;
+            var opts = args[3];
+            var eventID = opts && typeof opts === 'object' && 'eventID' in opts ? opts.eventID : null;
+            var key = ev + ':' + (eventID || '');
+            var now = Date.now();
+            if (seen[key] && (now - seen[key]) < WINDOW_MS) {
+              console.log('[Meta] Suppression doublon Pixel', { event: ev, eventID, sinceMs: now - seen[key] });
+              return true;
+            }
+            seen[key] = now;
+          } catch(e){}
+          return false;
+        }
+
+        // Wrap callMethod
+        if (window.fbq && window.fbq.callMethod && !window.fbq.callMethod.__TIBO_WRAPPED__) {
+          var origCall = window.fbq.callMethod;
+          window.fbq.callMethod = function() {
+            var args = Array.prototype.slice.call(arguments);
+            if (shouldDrop(args)) return;
+            return origCall.apply(window.fbq, args);
+          };
+          window.fbq.callMethod.__TIBO_WRAPPED__ = true;
+        }
+
+        // Wrap push (utile quand fbq est encore en mode queue)
+        if (window.fbq && window.fbq.push && !window.fbq.push.__TIBO_WRAPPED__) {
+          var origPush = window.fbq.push;
+          window.fbq.push = function() {
+            var args = Array.prototype.slice.call(arguments);
+            if (shouldDrop(args)) return;
+            return origPush.apply(window.fbq, args);
+          };
+          window.fbq.push.__TIBO_WRAPPED__ = true;
+        }
+      })();
+    </script>
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9ekQYu8AAAAASUVORK5CYII=" />
+    <link rel="mask-icon" href="data:," color="#000000" />
+  </head>
+
+  <body>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1564165198089440&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

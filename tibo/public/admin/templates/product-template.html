@@ -1,0 +1,155 @@
+<!-- Template produit – structure similaire aux pages Boots/Sneakers -->
+<style>
+  .tpl-product {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 1024px) { .tpl-product { grid-template-columns: 1fr; } }
+
+  .gallery { display: grid; grid-template-columns: 80px 1fr; gap: 16px; }
+  .thumbs { display: flex; flex-direction: column; gap: 8px; }
+  .thumbs img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; background: #f2f4f7; border: 1px solid #e5e7eb; }
+  .main-image { width: 100%; min-height: 420px; background: #f7f9fb url('/placeholder.svg') center/80px no-repeat; border: 1px solid #e5e7eb; border-radius: 12px; }
+
+  .product-info h1 { margin: 0 0 4px; font-size: 28px; }
+  .rating { color: #f5a623; font-weight: 600; margin-bottom: 8px; }
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin: 8px 0; }
+  .price-row .old { color: #9ca3af; text-decoration: line-through; }
+  .price-row .current { font-size: 24px; font-weight: 700; }
+  .badge { display:inline-block; padding: 4px 8px; background:#ffefef; color:#b91c1c; border:1px solid #fecaca; border-radius: 999px; font-size: 12px; }
+
+  .variant-row { display: flex; gap: 8px; margin: 12px 0; }
+  .variant-row img { width: 56px; height: 56px; object-fit: cover; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+
+  .sizes { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0; }
+  .size { padding:8px 12px; border:1px solid #e5e7eb; border-radius:8px; cursor:default; background:#fff; }
+  .cta { margin-top: 16px; padding: 14px 16px; background:#16a34a; color:#fff; border-radius: 10px; text-align:center; font-weight:700; }
+
+  .section { margin-top: 24px; }
+  .section h3 { margin: 0 0 8px; }
+  .accordion { border:1px solid #e5e7eb; border-radius: 12px; background:#fff; padding: 12px; }
+
+  .lifestyle { position: relative; min-height: 340px; background: #111 url('/placeholder.svg') center/80px no-repeat; color: #fff; border-radius: 12px; display:flex; align-items:center; justify-content:center; text-align:center; padding: 24px; }
+  .lifestyle .headline { font-size: 28px; font-weight: 800; }
+  .lifestyle .sub { margin-top: 8px; font-size: 16px; opacity: 0.9; }
+
+  .quality { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1024px) { .quality { grid-template-columns: 1fr; } }
+  .quality .image { min-height: 280px; border:1px solid #e5e7eb; border-radius:12px; background:#f7f9fb url('/placeholder.svg') center/80px no-repeat; }
+  .quality .text { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+
+  .details { display:grid; grid-template-columns: 1fr; gap: 16px; }
+  .details .image { min-height: 320px; border:1px solid #e5e7eb; border-radius:12px; background:#f7f9fb url('/placeholder.svg') center/80px no-repeat; }
+</style>
+
+<div class="tpl-product">
+  <!-- Galerie à gauche -->
+  <div class="gallery">
+    <div class="thumbs">
+      <img alt="thumb 1" src="/placeholder.svg" />
+      <img alt="thumb 2" src="/placeholder.svg" />
+      <img alt="thumb 3" src="/placeholder.svg" />
+      <img alt="thumb 4" src="/placeholder.svg" />
+    </div>
+    <div class="main-image" title="Image principale"></div>
+  </div>
+
+  <!-- Infos produit (GENERAL) -->
+  <div class="product-info" data-section="general">
+    <h1 data-field="title">Boots Classic</h1>
+    <div class="rating">★★★★★ <span class="muted">(387 avis)</span></div>
+    <div class="price-row">
+      <div class="old">399 Dh</div>
+      <div class="current" data-field="price">299 Dh</div>
+      <span class="badge">En promotion, Stock Limité</span>
+    </div>
+
+    <div class="muted">Couleur: Marron foncé</div>
+    <div class="variant-row">
+      <img alt="Variante 1" src="/placeholder.svg" />
+      <img alt="Variante 2" src="/placeholder.svg" />
+      <img alt="Variante 3" src="/placeholder.svg" />
+    </div>
+
+    <div class="muted">Taille</div>
+    <div class="sizes">
+      <div class="size">39</div><div class="size">40</div><div class="size">41</div>
+      <div class="size">42</div><div class="size">43</div><div class="size">44</div>
+    </div>
+
+    <div class="cta">Commander maintenant</div>
+  </div>
+</div>
+
+<!-- Livraison & Retour -->
+<div class="section accordion" data-section="shipping">
+  <h3 data-field="title">Livraison & Retour</h3>
+  <div data-field="text">
+    • Livraison rapide partout au Maroc<br />
+    • Retours acceptés sous 7 jours (conditions appliquées)
+  </div>
+</div>
+
+<!-- Lifestyle -->
+<div class="section lifestyle" data-section="lifestyle">
+  <div>
+    <div class="headline" data-field="headline">Style et Confort au quotidien</div>
+    <div class="sub" data-field="sub">Des chaussures pensées pour durer et s’adapter à votre rythme.</div>
+  </div>
+</div>
+
+<!-- Qualité -->
+<div class="section quality">
+  <div class="image" title="Image qualité"></div>
+  <div class="text" data-section="quality">
+    <h3 data-field="title">Qualité supérieure</h3>
+    <div data-field="desc">
+      Cuir robuste, coutures renforcées, semelle antidérapante. Conçues pour résister aux défis du quotidien.
+    </div>
+    <ul style="margin-top:8px;">
+      <li>Confort longue durée</li>
+      <li>Finitions premium</li>
+      <li>Matériaux résistants</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Les Détails -->
+<div class="section details">
+  <h3>Les Détails</h3>
+  <div class="image" title="Image avec annotations"></div>
+  <div class="muted">Ajoutez des points et annotations dans l’onglet “Les Détails”.</div>
+</div>
+
+<!-- Template produit – structure minimale -->
+<style>
+  .product-template { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  .product-template .section { margin: 16px 0; }
+  .product-template .editable { outline: 2px dashed #9aa0a6; border-radius: 8px; padding: 6px; cursor: text; background: #fafafa; }
+  .product-template .grid { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px; }
+  .product-template .muted { color: #6b7280; font-size: 12px; margin-top: 8px; }
+</style>
+
+<div class="product-template">
+  <div class="section">
+    <h2 class="editable" data-field="title">Titre du produit</h2>
+    <p>
+      <span class="editable" data-field="price">375</span>
+      <span class="editable" data-field="currency">Dh</span>
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="editable" data-field="description">Courte description du produit…</div>
+  </div>
+
+  <div class="section">
+    <div class="grid">
+      <img src="/dist/assets/boot-black-main-CEYKCO7T.jpg" alt="Image 1" style="max-width:160px;">
+      <img src="/dist/assets/boot-brown-main-DJMRtb5L.jpg" alt="Image 2" style="max-width:160px;">
+    </div>
+  </div>
+
+  <div class="muted">Astuce: cliquez sur une zone en pointillés pour l’éditer.</div>
+</div>
